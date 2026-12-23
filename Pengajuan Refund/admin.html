@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin - Pengajuan Refund</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <h1>Admin Pengajuan Refund</h1>
+      <p>Lihat data pengajuan dan export nama toko + IMEI ke Excel.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card" id="loginCard">
+      <h2>Masuk</h2>
+      <form id="loginForm">
+        <label for="pwd">Password admin</label>
+        <input id="pwd" type="password" autocomplete="current-password" required>
+        <button class="btn primary" type="submit">Masuk</button>
+      </form>
+      <div id="loginMsg" class="msg"></div>
+    </section>
+
+    <section class="card hidden" id="dataCard">
+      <div class="filters">
+        <div><label for="fFrom">Dari tanggal</label><input id="fFrom" type="date"></div>
+        <div><label for="fTo">Sampai tanggal</label><input id="fTo" type="date"></div>
+        <div class="wide"><label for="fToko">Cari toko / IMEI</label><input id="fToko" type="text" placeholder="ketik nama toko atau IMEI"></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b id="sImei">0</b><span>IMEI</span></div>
+        <div class="stat"><b id="sToko">0</b><span>Toko</span></div>
+        <div class="stat"><b id="sPengajuan">0</b><span>Pengajuan</span></div>
+      </div>
+
+      <div class="toolbar">
+        <button id="btnExport" class="btn primary" type="button">Export Excel</button>
+        <button id="btnReload" class="btn" type="button">Muat ulang</button>
+        <button id="btnLogout" class="btn link" type="button">Keluar</button>
+      </div>
+      <div id="dataMsg" class="msg"></div>
+
+      <div class="table-wrap" style="margin-top:14px">
+        <table>
+          <thead><tr><th>No</th><th>Tanggal</th><th>Nama Toko</th><th>IMEI</th><th>Foto</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p id="noRows" class="empty hidden">Tidak ada data.</p>
+        <p id="moreRows" class="hint hidden"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
